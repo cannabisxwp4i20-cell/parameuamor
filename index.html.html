@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Para o amor da minha vida, Ingryd ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(180deg, #4b0082, #8f00ff, #ff00ff);
+    text-align: center;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding-bottom: 40px;
+}
+
+h1 {
+    margin: 25px 10px 10px;
+    font-size: 1.8em;
+    text-shadow: 0 0 15px #ff00ff;
+}
+
+p {
+    margin: 15px;
+    font-size: 1.05em;
+    line-height: 1.6;
+}
+
+#pedido {
+    margin: 25px auto;
+}
+
+button {
+    width: 80%;
+    max-width: 320px;
+    padding: 16px;
+    font-size: 1.15em;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 12px auto;
+    display: block;
+}
+
+#btnSim {
+    background: #ffffff;
+    color: #8f00ff;
+}
+
+#btnNao {
+    background: rgba(0,0,0,0.25);
+    color: white;
+    border: 2px solid white;
+}
+
+#mensagemFinal {
+    display: none;
+    font-size: 1.4em;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 15px;
+}
+
+.galeria img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid white;
+}
+
+.heart {
+    position: fixed;
+    top: -20px;
+    font-size: 22px;
+    animation: cair linear infinite;
+    pointer-events: none;
+}
+
+@keyframes cair {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+<body>
+
+<audio id="musica" autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<h1>💖 Ingryd, me perdoa 💖</h1>
+
+<p>
+Eu sei que errei… mas meu sentimento por você é verdadeiro.<br>
+Você aceita voltar comigo e tentar de novo?
+</p>
+
+<div id="pedido">
+    <button id="btnSim">SIM ❤️</button>
+    <button id="btnNao">NÃO 💔</button>
+</div>
+
+<div id="mensagemFinal">
+    ❤️ Obrigado por me dar mais uma chance. Prometo cuidar do nosso amor ❤️
+</div>
+
+<h2>Nossas fotos 📸</h2>
+<div class="galeria">
+    <img src="foto1.jpg">
+    <img src="foto2.jpg">
+    <img src="foto3.jpg">
+    <img src="foto4.jpg">
+</div>
+
+<script>
+const btnSim = document.getElementById("btnSim");
+const btnNao = document.getElementById("btnNao");
+const mensagem = document.getElementById("mensagemFinal");
+const pedido = document.getElementById("pedido");
+const audio = document.getElementById("musica");
+
+document.body.addEventListener("click", () => {
+    audio.play();
+}, { once: true });
+
+btnSim.addEventListener("click", () => {
+    pedido.style.display = "none";
+    mensagem.style.display = "block";
+    for(let i = 0; i < 100; i++) {
+        setTimeout(criarCoracao, i * 70);
+    }
+});
+
+function criarCoracao() {
+    const coracao = document.createElement("div");
+    coracao.className = "heart";
+    coracao.innerHTML = "❤️";
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(coracao);
+    setTimeout(() => coracao.remove(), 5000);
+}
+
+btnNao.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    btnNao.style.position = "absolute";
+    btnNao.style.left = Math.random() * 70 + "vw";
+    btnNao.style.top = Math.random() * 70 + "vh";
+});
+</script>
+
+</body>
+</html>
